@@ -1,0 +1,10 @@
+# Never call fakestoreapi directly from React; always route through Express /api
+
+1. **Strict Architectural Boundaries**:
+   - The React client (`client/`) MUST NEVER call `fakestoreapi.com` directly. All product data must flow through the Node.js backend (`server/`).
+   - External dependencies (catalog data source, email delivery) MUST sit behind TypeScript interfaces (`CatalogProvider`, `EmailProvider`) so they can be swapped without modifying business logic or UI components.
+
+2. **Code Quality**:
+   - Use strict TypeScript across both `client` and `server`.
+   - Validate all incoming HTTP payloads with `zod` on the backend.
+   - Always URL-encode dynamic route parameters (e.g., categories like `men's clothing`).
